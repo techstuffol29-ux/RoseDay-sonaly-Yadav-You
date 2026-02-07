@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--primary: #ff4d6d;
+--secondary: #c9184a;
+--dark: #590d22;
+--light: #fff0f3;
+--glass: rgba(255, 255, 255, 0.15);
+--glass-border: rgba(255, 255, 255, 0.3);
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Poppins', sans-serif;
+overflow: hidden;
+height: 100vh;
+width: 100vw;
+color: white;
+background: linear-gradient(-45deg, #590d22, #800f2f, #a4133c, #ff4d6d);
+background-size: 400% 400%;
+animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+
+.falling-rose {
+position: absolute;
+top: -10%;
+font-size: 1.5rem;
+animation: fall linear forwards;
+opacity: 0.7;
+}
+
+@keyframes fall {
+to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.music-btn {
+position: fixed;
+top: 20px;
+right: 20px;
+background: var(--glass);
+backdrop-filter: blur(10px);
+border: 1px solid var(--glass-border);
+border-radius: 50%;
+width: 50px;
+height: 50px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.container {
+position: relative;
+height: 100%;
+width: 100%;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.step {
+position: absolute;
+width: 90%;
+max-width: 400px;
+background: var(--glass);
+backdrop-filter: blur(12px);
+border: 1px solid var(--glass-border);
+border-radius: 24px;
+padding: 40px 20px;
+text-align: center;
+box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+opacity: 0;
+transform: scale(0.9) translateY(20px);
+transition: all 0.6s;
+pointer-events: none;
+display: none;
+}
+
+.step.active {
+opacity: 1;
+transform: scale(1);
+pointer-events: all;
+display: block;
+}
+
+h1 {
+font-family: 'Dancing Script', cursive;
+font-size: 3rem;
+margin-bottom: 20px;
+}
+
+p {
+font-size: 1.05rem;
+line-height: 1.6;
+margin-bottom: 20px;
+}
+
+.photo-frame {
+width: 100%;
+height: 300px;
+border-radius: 16px;
+overflow: hidden;
+margin-bottom: 20px;
+border: 4px solid rgba(255,255,255,0.6);
+}
+
+.photo-frame img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.btn {
+background: linear-gradient(45deg, var(--secondary), var(--primary));
+color: white;
+border: none;
+padding: 12px 30px;
+border-radius: 50px;
+font-size: 1.1rem;
+cursor: pointer;
+}
+
+.big-rose {
+font-size: 6rem;
+margin-bottom: 20px;
+animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+0%,100% { transform: translateY(0); }
+50% { transform: translateY(-15px); }
+}
+
+.confetti {
+position: absolute;
+width: 10px;
+height: 10px;
+background-color: #fff;
+top: -10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="https://files.catbox.moe/h5rulm.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<div class="container">
+
+<div class="step active" id="step0">
+<div class="big-rose">🌹</div>
+<h1>Hey Sonaly Yadav ’ </h1>
+<p>  —‘I have a little surprise for you
+
+today... 💓✨</p>
+<button class="btn" onclick="nextStep(1)">Click to Start</button>
+</div>
+
+<div class="step" id="step1">
+<h1>Do you know?</h1>
+<p id="type-text-1"></p>
+<button class="btn" onclick="nextStep(2)">Tell me why ❤️</button>
+</div>
+
+<div class="step" id="step2">
+  <div class="photo-frame">
+    <img 
+      src="https://i.postimg.cc/ZqhVj1jz/IMG-20260207-WA0029.jpg"
+      alt="My Photo"
+    >
+  </div>
+
+  <h1>Every Moment...</h1>
+  <p>Spending time with you feels like a beautiful dream I never want to wake up from.</p>
+
+  <button class="btn" onclick="nextStep(3)">Continue 🌹</button>
+</div>
+
+<div class="step" id="step3">
+<h1>A Rose For You</h1>
+<div class="big-rose" onclick="createConfetti()">🌹</div>
+<p>Roses are red, violets are blue,<br>I am so lucky to have you.</p>
+<button class="btn" onclick="nextStep(4)">Accept Rose 🤲</button>
+</div>
+
+<div class="step" id="step4">
+<h1>My Heart</h1>
+<p id="type-text-2"></p>
+<button class="btn" onclick="nextStep(5)">One Last Thing ✨</button>
+</div>
+
+<div class="step" id="step5">
+<div class="photo-frame">
+<img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?q=80&w=1000&auto=format&fit=crop">
+</div>
+<h1>Happy Rose Day!</h1>
+<p>May your life be as beautiful as a blooming rose. I love you! 💖</p>
+<button class="btn" onclick="restart()">Replay 💖</button>
+</div>
+
+</div>
+
+<script>
+let currentStep = 0;
+const music = document.getElementById("bgMusic");
+
+const texts = {
+1: "Today is Rose Day, the beginning of a week full of love. But for me, every day is special because you are in it.",
+
+4: "On this Rose Day, I don’t just want to give you a flower — I want to express how special you are to me in a way words rarely can. You’re someone who brings warmth, comfort, and a quiet kind of happiness into my life, and I genuinely value our bond more than you might realize. Being around you feels peaceful, inspiring, and real. I’m not here to rush labels or force moments — I just want to grow something meaningful, built on trust, respect, honesty, and time. If one day you see me not just as a friend but as someone worth walking beside in the long run, I’d feel lucky. Until then, I’ll stay genuine, patient, and always there for you."
+};
+
+function nextStep(step) {
+document.getElementById(`step${currentStep}`).classList.remove("active");
+
+setTimeout(() => {
+currentStep = step;
+document.getElementById(`step${step}`).classList.add("active");
+
+if(step === 1){
+music.play();
+typeWriter(texts[1], "type-text-1");
+}
+if(step === 4){
+typeWriter(texts[4], "type-text-2");
+}
+
+createConfetti();
+
+}, 500);
+}
+
+function restart(){
+document.getElementById(`step${currentStep}`).classList.remove("active");
+currentStep = 0;
+setTimeout(()=> document.getElementById("step0").classList.add("active"), 500);
+}
+
+function toggleMusic(){
+if(music.paused) music.play();
+else music.pause();
+}
+
+function typeWriter(text, id){
+let i = 0;
+document.getElementById(id).innerHTML = "";
+function type(){
+if(i < text.length){
+document.getElementById(id).innerHTML += text.charAt(i);
+i++;
+setTimeout(type, 40);
+}
+}
+type();
+}
+
+function createConfetti(){
+for(let i=0;i<30;i++){
+const c = document.createElement("div");
+c.className="confetti";
+c.style.left = Math.random()*100 + "vw";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),1500);
+}
+}
+
+setInterval(()=>{
+const r = document.createElement("div");
+r.innerText="🌹";
+r.className="falling-rose";
+r.style.left = Math.random()*100 + "vw";
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),5000);
+},300);
+
+</script>
+
+</body>
+</html>
